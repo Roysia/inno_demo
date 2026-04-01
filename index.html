@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INNORHINO | 一站式客製包裝印刷解決方案</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Design Tokens */
+        :root {
+            --primary: #1D2122;
+            --primary-variant: #080403;
+            --secondary: #EFB31D;
+            --secondary-variant: #E0BA73;
+            --background: #FAFAFA;
+            --tertiary: #D8D7D3;
+            --tertiary-variant: #B0B0B0;
+            --white: #FFFFFF;
+        }
+
+        /* Typography */
+        body {
+            background-color: var(--background);
+            color: var(--primary);
+            font-family: 'Montserrat', 'Noto Sans TC', Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 26px;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 36px;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+        }
+
+        h2 {
+            font-size: 20px;
+            line-height: 28px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+        }
+
+        p {
+            margin: 0 0 16px 0;
+        }
+
+        .caption {
+            font-size: 13px;
+            line-height: 20px;
+            color: var(--tertiary-variant);
+        }
+
+        /* Layout */
+        .page-wrapper {
+            background-color: var(--background);
+            width: 100%;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            background-color: var(--white);
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        section {
+            padding: 32px 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--tertiary);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .aux-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 0;
+            background-color: var(--primary-variant);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-content {
+            padding: 40px 24px;
+        }
+
+        /* CTA Button */
+        .btn-table {
+            margin: 24px auto 0;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary-variant);
+            text-decoration: none;
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 20px;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        /* Service Strip */
+        .service-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            text-align: center;
+            background-color: var(--background);
+            padding: 24px;
+            border-bottom: 1px solid var(--tertiary);
+        }
+
+        .service-item span {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .icon-gold {
+            fill: var(--secondary);
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Benefit Triplet */
+        .benefit-triplet {
+            text-align: center;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .benefit-card {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .benefit-label {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Proof Strip */
+        .proof-strip {
+            background-color: var(--tertiary);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--primary);
+        }
+
+        /* Spec Table */
+        .spec-section {
+            background-color: var(--white);
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        .spec-table th {
+            background-color: var(--tertiary);
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .spec-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--tertiary);
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-variant);
+            color: var(--tertiary);
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .footer-logo {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            color: var(--tertiary);
+            text-decoration: underline;
+            margin: 0 10px;
+        }
+
+        /* Divider Bar Pattern (simulated) */
+        .divider-bar {
+            height: 16px;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--secondary-variant) 50%, var(--secondary) 100%);
+            margin: 0 auto;
+            width: 80%;
+            opacity: 0.5;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .service-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <div class="logo-text">INNORHINO</div>
+            <a href="#" class="aux-link">View Catalog / 查看型錄</a>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <img src="./hero.png" alt="Premium Packaging Detail" class="hero-image">
+            <div class="hero-content">
+                <h1>30-40 天交付零售級包裝方案</h1>
+                <p>從設計、工程到量產一條龍，為您的品牌提供最具保護力與創新感的包裝夥伴。</p>
+                
+                <!-- Bulletproof CTA -->
+                <table role="presentation" border="0" cellspacing="0" cellpadding="0" class="btn-table">
+                    <tr>
+                        <td align="center" bgcolor="#EFB31D" style="border-radius:8px;">
+                            <a href="#" class="btn-primary">Get a Quote / 取得報價</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- Service Strip -->
+        <div class="service-strip">
+            <div class="service-item">
+                <svg class="icon-gold" viewBox="0 0 24 24"><path d="M21 16.5C21 16.88 20.79 17.21 20.47 17.38L12.57 21.82C12.41 21.94 12.21 22 12 22C11.79 22 11.59 21.94 11.43 21.82L3.53 17.38C3.21 17.21 3 16.88 3 16.5V7.5C3 7.12 3.21 6.79 3.53 6.62L11.43 2.18C11.59 2.06 11.79 2 12 2C12.21 2 12.41 2.06 12.57 2.18L20.47 6.62C20.79 6.79 21 7.12 21 7.5V16.5Z"/></svg>
+                <span>Consulting</span>
+            </div>
+            <div class="service-item">
+                <svg class="icon-gold" viewBox="0 0 24 24"><path d="M3 17.25V21H6.75L17.81 9.94L14.06 6.19L3 17.25ZM20.71 7.04C21.1 6.65 21.1 6.02 20.71 5.63L18.37 3.29C17.98 2.9 17.35 2.9 16.96 3.29L15.13 5.12L18.88 8.87L20.71 7.04Z"/></svg>
+                <span>Design</span>
+            </div>
+            <div class="service-item">
+                <svg class="icon-gold" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29L5.21 21L12 18L18.79 21L19.5 20.29L12 2Z"/></svg>
+                <span>Prototype</span>
+            </div>
+            <div class="service-item">
+                <svg class="icon-gold" viewBox="0 0 24 24"><path d="M22 21H2V3H22V21ZM4 19H20V5H4V19ZM10 17H14V7H10V17Z"/></svg>
+                <span>Production</span>
+            </div>
+        </div>
+
+        <!-- Benefit Triplet -->
+        <section class="benefit-triplet">
+            <h2>設計、工程、量產，一應俱全</h2>
+            <div class="benefit-grid">
+                <div class="benefit-card">
+                    <span class="benefit-label">Phase 01: Design</span>
+                    <p>專業設計師團隊根據您的產品屬性與目標市場，量身打造符合品牌美學的視覺與結構。</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-label">Phase 02: Engineer</span>
+                    <p>工程技術核心，確保包裝結構的穩定性與材料選用，將創意完美落實為可生產的形式。</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-label">Phase 03: Deliver</span>
+                    <p>精準的供應鏈與物流管理，從打樣到大貨量產，確保交期精準，助力品牌加速上市。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proof Strip -->
+        <div class="proof-strip">
+            <span>SGS Certified</span>
+            <span>Alibaba Assessed Supplier</span>
+            <span>100+ Global Partners</span>
+        </div>
+
+        <!-- Spec Section -->
+        <section class="spec-section">
+            <h2>交付規格參考</h2>
+            <img src="./production.png" alt="Production Precision" class="hero-image" style="margin-bottom:24px; border-radius: 8px;">
+            <p>我們提供高度量化的服務證據，幫助您降低採購風險。以下為各種包裝品類的起訂量 (MOQ) 參考：</p>
+            
+            <table class="spec-table">
+                <thead>
+                    <tr>
+                        <th>品類 Category</th>
+                        <th>起訂量 MOQ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rigid Box 硬式禮盒</td>
+                        <td>1,000 pts</td>
+                    </tr>
+                    <tr>
+                        <td>Folding Carton 摺疊彩盒</td>
+                        <td>3,000 pts</td>
+                    </tr>
+                    <tr>
+                        <td>Corrugated Box 瓦楞紙箱</td>
+                        <td>1,000 pts</td>
+                    </tr>
+                    <tr>
+                        <td>Plastic / Mylar Bags 塑膠袋</td>
+                        <td>10,000 pts</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Divider Pattern -->
+        <div class="divider-bar"></div>
+
+        <!-- FAQ Snapshot -->
+        <section>
+            <h2>常見流程時間 Timeline</h2>
+            <table class="spec-table">
+                <tr>
+                    <td>需求確認 & 諮詢</td>
+                    <td align="right">1–2 週</td>
+                </tr>
+                <tr>
+                    <td>設計開發 & 工程評估</td>
+                    <td align="right">2–4 週</td>
+                </tr>
+                <tr>
+                    <td>物理打樣 (Prototype)</td>
+                    <td align="right">7–14 工作天</td>
+                </tr>
+                <tr>
+                    <td>大貨量產 (Mass Production)</td>
+                    <td align="right">25–30 工作天</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-logo">INNORHINO DESIGN</div>
+            <p>專業客製包裝一站式解決方案夥伴</p>
+            <p>地址：台北市信義區 (全球總部) | 深圳 | 胡志明市</p>
+            <p>Email: <a href="mailto:inquiry@innorhino.com" style="color: var(--white); text-decoration: none;">inquiry@innorhino.com</a></p>
+            
+            <div class="footer-links">
+                <a href="#">Unsubscribe / 退訂連結</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <p style="margin-top:20px; opacity: 0.6;">© 2026 INNORHINO DESIGN. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+</div>
+
+</body>
+</html>
